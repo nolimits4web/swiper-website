@@ -11,6 +11,10 @@ import TogglesBanner from './TogglesBanner';
 import BlackFridayRibbon from './BlackFridayRibbon';
 
 import PaneFlowBanner from './PaneFlowBanner';
+
+// Sale ribbon: set to 'blackfriday' to always show it instead of rotating banners, null to disable
+const SALE_BANNER = null;
+
 let bannerCached;
 
 const Dropdown = ({ children, opened }) => {
@@ -53,7 +57,7 @@ export const Nav = ({ withSidebar = false }) => {
   const docsNavDropdownRef = useRef(null);
   const resourcesNavDropdownRef = useRef(null);
   const premiumNavDropdownRef = useRef(null);
-  const [banner, setBanner] = useState(bannerCached || 'blackfriday');
+  const [banner, setBanner] = useState(bannerCached || SALE_BANNER || 'swiperstudio');
   const [bannerSet, setBannerSet] = useState(false);
   const onClick = (e) => {
     if (!docsNavDropdownRef.current.contains(e.target)) {
@@ -68,9 +72,10 @@ export const Nav = ({ withSidebar = false }) => {
   };
   useLayoutEffect(() => {
     if (!bannerCached) {
-      // Black Friday (until November 30): always show the sale ribbon
-      const b = 'blackfriday';
-      // const b = ['swiperstudio', 'paneflow', 'toggles', 'sphq'][Math.floor(Math.random() * 4)] || 'swiperstudio';
+      const b =
+        SALE_BANNER ||
+        ['swiperstudio', 'paneflow', 'toggles', 'sphq'][Math.floor(Math.random() * 4)] ||
+        'swiperstudio';
       setBanner(b);
       bannerCached = b;
     }
