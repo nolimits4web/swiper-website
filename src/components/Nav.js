@@ -9,11 +9,12 @@ import CladdBanner from './CladdBanner';
 import SwiperStudioBanner from './SwiperStudioBanner';
 import TogglesBanner from './TogglesBanner';
 import BlackFridayRibbon from './BlackFridayRibbon';
+import NewYearRibbon from './NewYearRibbon';
 
 import PaneFlowBanner from './PaneFlowBanner';
 
-// Sale ribbon: set to 'blackfriday' to always show it instead of rotating banners, null to disable
-const SALE_BANNER = null;
+// Sale ribbon: set to 'blackfriday' or 'newyear' to always show it instead of rotating banners, null to disable
+const SALE_BANNER = 'newyear';
 
 let bannerCached;
 
@@ -106,6 +107,7 @@ export const Nav = ({ withSidebar = false }) => {
         {bannerSet && (
           <>
             {banner === 'blackfriday' && <BlackFridayRibbon />}
+            {banner === 'newyear' && <NewYearRibbon />}
             {banner === 'paneflow' && <PaneFlowBanner />}
             {banner === 'swiperstudio' && <SwiperStudioBanner />}
             {banner === 'sphq' && <SPHQBanner />}
